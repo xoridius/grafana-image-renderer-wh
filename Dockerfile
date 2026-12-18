@@ -3,7 +3,7 @@
 #        -> Why static linking? We want to ensure we can switch base-image with little to no effort.
 #   2. It builds a running environment. This is the environment that exists for the Go binary, and should have all necessary pieces to run the application.
 
-FROM golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS app
+FROM golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS app
 
 RUN apk add --no-cache git
 
@@ -22,7 +22,7 @@ LABEL maintainer="Grafana team <hello@grafana.com>"
 LABEL org.opencontainers.image.source="https://github.com/grafana/grafana-image-renderer/tree/master/Dockerfile"
 
 # renovate: depName=chromium
-ARG CHROMIUM_VERSION=156.0.8078.129
+ARG CHROMIUM_VERSION=156.0.8078.149
 
 # Chromium updates bust the cache; change the date for a manual package refresh.
 RUN echo 'cachebuster 2026-11-10' && apt-get update && apt-get upgrade -y --no-install-recommends --no-install-suggests

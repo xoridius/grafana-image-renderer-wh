@@ -31,5 +31,5 @@ jobs:
       - name: Build and push
         run: |
           docker build --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
-            -t "$IMAGE:5.12.13-wh" -t "$IMAGE:sha-$GITHUB_SHA" -t "$IMAGE:latest" .
+            -t "$IMAGE:5.12.15-wh" -t "$IMAGE:sha-$GITHUB_SHA" -t "$IMAGE:latest" .
           docker push --all-tags "$IMAGE"
